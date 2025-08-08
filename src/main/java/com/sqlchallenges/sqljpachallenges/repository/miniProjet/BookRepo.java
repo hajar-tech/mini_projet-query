@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.Date;
 import java.util.List;
 
 @Repository
@@ -15,7 +16,7 @@ public interface BookRepo extends JpaRepository<Book , Long> {
     List<Book> searchBooksByWord (@Param("world") String world);
 
     @Query("select b from Book b where b.datePublication between :dateMax and :dateMin")
-    List<Book> searchBooksByDateMinAndMax(@Param("dateMax") String dateMax ,@Param("dateMin") String dateMin );
+    List<Book> searchBooksByDateMinAndMax(@Param("dateMax") Date dateMax , @Param("dateMin") Date dateMin );
 
     @Query("select b from Book b order by b.datePublication desc ")
     List<Book> displayBookByDatePublicationDesc ();

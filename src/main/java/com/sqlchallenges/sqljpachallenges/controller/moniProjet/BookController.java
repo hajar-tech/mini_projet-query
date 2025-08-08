@@ -1,9 +1,11 @@
 package com.sqlchallenges.sqljpachallenges.controller.moniProjet;
 
 import com.sqlchallenges.sqljpachallenges.model.miniProjet.Book;
+import com.sqlchallenges.sqljpachallenges.repository.miniProjet.BookRepo;
 import com.sqlchallenges.sqljpachallenges.service.miniProjet.BookService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -12,8 +14,10 @@ import java.util.Optional;
 public class BookController {
 
     private final BookService bookService;
-    public BookController(BookService bookService){
+    private final BookRepo bookRepo;
+    public BookController(BookService bookService , BookRepo bookRepo){
         this.bookService = bookService;
+        this.bookRepo = bookRepo;
     }
 
     //add book
@@ -44,5 +48,16 @@ public class BookController {
     @PutMapping("/{id}")
     public String updateBook (@PathVariable Long id , @RequestBody Book book){
         return bookService.updateBook(id , book);
+    }
+
+
+    @GetMapping("/{world}")
+    public List<Book> searchBooksByWord (@PathVariable String world) {
+        return bookRepo.searchBooksByWord(world);
+    }
+
+    @GetMapping("/searchByDate")
+    public List<Book> getBooksByDateMinMax(@RequestParam Date dateMin , @RequestParam Date dateMax ){
+       return bookRepo.searchBooksByDateMinAndMax(dateMin , dateMax );
     }
 }
